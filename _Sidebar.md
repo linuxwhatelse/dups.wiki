@@ -1,0 +1,15 @@
+# Table of content
+* [Configuration](#configuration)
+* [Managing items](#managing-items)
+  * [Includes](#includes)
+  * [Excludes](#excludes)
+* [Managing backups](#managing-backups)
+* [Daemon](#daemon)
+  * [User daemon](#user-daemon)
+  * [System daemon](#system-daemon)
+* [Systemd](#systemd)
+  * [User service](#user-service)
+  * [System service](#system-service)
+* [Scheduled backups](#scheduled-backups)
+* [FAQ](#faq)
+
