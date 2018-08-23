@@ -25,10 +25,10 @@ Additional config options [can be found here](../dups/data/config.yaml).
 ## Managing items
 
 ### Includes
-#### List
+#### List includes
 To list all includes you use `-li`, `--list-includes`.  
 
-#### Add
+#### Add includes
 To include files, folders and patterns you use `-i, --include`.
 ```sh
 $ dups -i /absolute/path/to/file.txt
@@ -48,7 +48,7 @@ $ dups -i '/home/**/Pictures/*.png'
 
 > **include** patterns will ultimately rely on shell expansion.
 
-#### Remove
+#### Remove includes
 To remove included items you use `-ri, --remove-includes`.
 ```sh
 dups -ri /absolute/path/to/file.txt
@@ -57,10 +57,10 @@ dups -ri '/absolute/path/to/folder/*.png'
 
 
 ### Excludes
-#### List
+#### List excludes
 To list all excludes you use `-le`, `--list-excludes`.  
 
-#### Add
+#### Add excludes
 To exclude files, folders and patterns you use `-e, --exclude`.
 ```sh
 $ dups -e /absolute/path/to/file.txt
@@ -81,7 +81,7 @@ $ dups -i '*.mkv'
 $ dups -i '/home/**/Videos/*.mkv'
 ```
 
-#### Remove
+#### Remove excludes
 To remove excluded items you use `-re, --remove-excludes`.
 ```sh
 dups -re /absolute/path/to/file.txt
@@ -89,18 +89,7 @@ dups -re '*.mkv'
 ```
 
 ## Managing backups
-#### List
-To list all backups you use `-l`, `--list`.  
-```dups
-$ dups -l
-Name             Date                    Valid
-20180801180005   01, Aug 2018 18:00:05   yes
-20180802180005   02, Aug 2018 18:00:05   yes
-20180803180006   03, Aug 2018 18:00:06   yes
-...
-```
-
-#### New
+#### Create backups
 To start a new backup you use `-B`, `--backup`.  
 
 To have backups run in the background you first need a [daemon](#daemon).  
@@ -112,7 +101,49 @@ $ dups -B -bg
 $ dups -B -sbg
 ```
 
-#### Remove
+#### Restore backups
+To restore a backup you use `-R`, `--restore`.  
+This would restore the entire backup to its original location overwriting all
+existing files.  
+  
+To restore a specific backup we add the [backups name](#list-backups).  
+The keyword `latest` will automatically resolve to the latest backup.
+```sh
+$ dups -R 20180801180005
+$ dups -R latest
+```
+
+To restore only specific items we use `--items`.
+```sh
+$ dups -R --items /absolute/path/to/file.txt relative/file.txt
+```
+
+To restore to a different location we use `--target`.
+```sh
+$ dups -R --items relative/file.txt --target /tmp
+```
+
+To have restores run in the background you first need a [daemon](#daemon).  
+Once a daemon is running, you can start a new background restore by adding `-bg`
+for [user daemons](#user-daemon) or `-sbg` for [system daemons](#system-daemon).
+
+```sh
+$ dups -R -bg
+$ dups -R -sbg
+```
+
+#### List backups
+To list all backups you use `-l`, `--list`.  
+```dups
+$ dups -l
+Name             Date                    Valid
+20180801180005   01, Aug 2018 18:00:05   yes
+20180802180005   02, Aug 2018 18:00:05   yes
+20180803180006   03, Aug 2018 18:00:06   yes
+...
+```
+
+#### Remove backups
 To remove individual backups you use `-r`, `--remove`.  
 ```sh
 $ dups -r 20180801180005
@@ -208,3 +239,4 @@ in 14 backups total)
 
 ## FAQ
 I have not been asked questions yet :)
+
