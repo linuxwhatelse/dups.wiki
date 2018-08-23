@@ -113,14 +113,14 @@ $ dups -R 20180801180005
 $ dups -R latest
 ```
 
-To restore only specific items we use `--items`.
+To restore only specific items we use `-I`, `--items`.
 ```sh
-$ dups -R --items /absolute/path/to/file.txt relative/file.txt
+$ dups -R -I/absolute/path/to/file.txt relative/file.txt
 ```
 
-To restore to a different location we use `--target`.
+To restore to a different location we use `-T`, `--target`.
 ```sh
-$ dups -R --items relative/file.txt --target /tmp
+$ dups -R -I relative/file.txt -T /tmp
 ```
 
 To have restores run in the background you first need a [daemon](#daemon).  
