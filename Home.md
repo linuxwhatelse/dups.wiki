@@ -102,7 +102,15 @@ Name             Date                    Valid
 
 #### New
 To start a new backup you use `-B`, `--backup`.  
-To have backups run in the background see the [daemon](#daemon) section.
+
+To have backups run in the background you first need a [daemon](#daemon).  
+Once a daemon is running, you can start a new background backup by adding `-bg`
+for [user daemons](#user-daemon) or `-sbg` for [system daemons](#system-daemon).
+
+```sh
+$ dups -B -bg
+$ dups -B -sbg
+```
 
 #### Remove
 To remove individual backups you use `-r`, `--remove`.  
