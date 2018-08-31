@@ -26,10 +26,10 @@ Additional config options [can be found here](../dups/data/config.yaml).
 
 ### Includes
 #### List includes
-To list all includes you use `-li`, `--list-includes`.  
+To list all includes you use `--li`, `--list-includes`.  
 
 #### Add includes
-To include files, folders and patterns you use `-i, --include`.
+To include files, folders and patterns you use `-i`, `--include`.
 ```sh
 $ dups -i /absolute/path/to/file.txt
 $ dups -i /absolute/path/to/folder
@@ -49,19 +49,19 @@ $ dups -i '/home/**/Pictures/*.png'
 > **include** patterns will ultimately rely on shell expansion.
 
 #### Remove includes
-To remove included items you use `-ri, --remove-includes`.
+To remove included items you use `--ri`, `--remove-includes`.
 ```sh
-dups -ri /absolute/path/to/file.txt
-dups -ri '/absolute/path/to/folder/*.png'
+dups --ri /absolute/path/to/file.txt
+dups --ri '/absolute/path/to/folder/*.png'
 ```
 
 
 ### Excludes
 #### List excludes
-To list all excludes you use `-le`, `--list-excludes`.  
+To list all excludes you use `--le`, `--list-excludes`.  
 
 #### Add excludes
-To exclude files, folders and patterns you use `-e, --exclude`.
+To exclude files, folders and patterns you use `-e`, `--exclude`.
 ```sh
 $ dups -e /absolute/path/to/file.txt
 $ dups -e /absolute/path/to/folder
@@ -82,60 +82,30 @@ $ dups -i '/home/**/Videos/*.mkv'
 ```
 
 #### Remove excludes
-To remove excluded items you use `-re, --remove-excludes`.
+To remove excluded items you use `--re`, `--remove-excludes`.
 ```sh
-dups -re /absolute/path/to/file.txt
-dups -re '*.mkv'
+dups --re /absolute/path/to/file.txt
+dups --re '*.mkv'
 ```
 
 ## Managing backups
 #### Create backups
-To start a new backup you use `-B`, `--backup`.  
+To start a new backup you use `backup` or the alias `b`.  
 
 To have backups run in the background you first need a [daemon](#daemon).  
-Once a daemon is running, you can start a new background backup by adding `-bg`
-for [user daemons](#user-daemon) or `-sbg` for [system daemons](#system-daemon).
+Once a daemon is running, you can start a new background backup by adding
+`--bg` for [user daemons](#user-daemon) or `--sbg` for
+[system daemons](#system-daemon).
 
 ```sh
-$ dups -B -bg
-$ dups -B -sbg
-```
-
-#### Restore backups
-To restore a backup you use `-R`, `--restore`.  
-This would restore the entire backup to its original location overwriting all
-existing files.  
-  
-To restore a specific backup we add the [backups name](#list-backups).  
-The keyword `latest` will automatically resolve to the latest backup.
-```sh
-$ dups -R 20180801180005
-$ dups -R latest
-```
-
-To restore only specific items we use `-I`, `--items`.
-```sh
-$ dups -R -I/absolute/path/to/file.txt relative/file.txt
-```
-
-To restore to a different location we use `-T`, `--target`.
-```sh
-$ dups -R -I relative/file.txt -T /tmp
-```
-
-To have restores run in the background you first need a [daemon](#daemon).  
-Once a daemon is running, you can start a new background restore by adding `-bg`
-for [user daemons](#user-daemon) or `-sbg` for [system daemons](#system-daemon).
-
-```sh
-$ dups -R -bg
-$ dups -R -sbg
+$ dups backup
+$ dups backup --bg
 ```
 
 #### List backups
-To list all backups you use `-l`, `--list`.  
+To list all backups you add `-l`, `--list` to `backup`.  
 ```dups
-$ dups -l
+$ dups backup -l
 Name             Date                    Valid
 20180801180005   01, Aug 2018 18:00:05   yes
 20180802180005   02, Aug 2018 18:00:05   yes
@@ -143,20 +113,53 @@ Name             Date                    Valid
 ...
 ```
 
+#### Restore backups
+To restore a backup you use `restore` or the alias `r`.  
+This would restore the entire backup to its original location overwriting all
+existing files.  
+```sh
+$ dups restore
+```
+
+To restore a specific backup you use `-b`, `--backup` and add the
+[backups name](#list-backups).  
+The keyword `latest` will automatically resolve to the latest backup.
+```sh
+$ dups restore -b latest
+$ dups restore -b 20180801180005
+```
+
+To restore only certain files to a specific target you first add the `target`
+followed by a list of `items` to restore.
+```sh
+# Restores the given files to their original location.
+$ dups restore -b 20180801180005 / /path/to/file.txt /path/to/file2.txt
+
+# Restores the given files including the directory hierarchy to /tmp instead.
+$ dups restore -b 20180801180005 /tmp /path/to/file.txt /path/to/file2.txt
+```
+To have backups restore in the background you first need a [daemon](#daemon).  
+Once a daemon is running, you can start a new background restore by adding
+`--bg` for [user daemons](#user-daemon) or `--sbg` for
+[system daemons](#system-daemon).
+```sh
+$ dups restore -b 20180801180005 --bg
+```
+
 #### Remove backups
-To remove individual backups you use `-r`, `--remove`.  
+To remove individual backups you use `remove` or the alias `rm`.  
 ```sh
-$ dups -r 20180801180005
+$ dups remove 20180801180005
 ```
 
-To remove all backups but keep *n* of the most recent you use
-`--remove-but-keep`.
+To remove all backups but keep *n* of the most recent you add
+`--all-but-keep`.
 ```sh
-$ dups --remove-but-keep 7
+$ dups remove --all-but-keep 7
 ```
 
-To remove all backups older than some given time you use
-`--remove-older-than`.  
+To remove all backups older than some given time you add
+`--older-than`.  
 The value is a combination of **amount** and **identifier** and supports:
 
 | Identifier | Unit |
@@ -169,7 +172,7 @@ The value is a combination of **amount** and **identifier** and supports:
 
 ```sh
 # Removes all backups older than 7 Weeks
-$ dups --remove-older-than 7w
+$ dups remove --older-than 7w
 ```
 
 ## Daemon
@@ -227,11 +230,11 @@ is your best bet.
 
 Here is an example on how I schedule my backups.
 ```sh
-0 18 * * * nm-online -q -t 300; dups --remove-but-keep 13; dups --system-background --backup
+0 18 * * * nm-online -q -t 180 && dups --yes rm --but-keep 13 && dups backup --system-background
 ```
 This will:
 1. Use [NetworkManager](https://wiki.gnome.org/Projects/NetworkManager) to wait
-up to 5 minutes for a network connection.
+up to 3 minutes for a network connection.
 2. Remove all, but keep the most recent 13 backups
 3. Instruct my [system daemon](#system-daemon) to start a new backup (resulting
 in 14 backups total)
