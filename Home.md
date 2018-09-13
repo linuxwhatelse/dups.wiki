@@ -129,6 +129,16 @@ $ dups restore -b latest
 $ dups restore -b 20180801180005
 ```
 
+To restore the _nth_ most recent backup you use `-n`, `--nth`.
+```sh
+# Restores from the most recent backup.
+$ dups restore -n 0
+
+# Restores from the 5th most recent backup.
+$ dups restore -n 5
+```
+
+
 To restore only certain files to a specific target you first add the `target`
 followed by a list of `items` to restore.
 ```sh
