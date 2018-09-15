@@ -8,6 +8,7 @@
   * [List backups](#list-backups)
   * [Restore backups](#restore-backups)
   * [Remove backups](#remove-backups)
+* [Log files](#log-files)
 * [Daemon](#daemon)
   * [User daemon](#user-daemon)
   * [System daemon](#system-daemon)

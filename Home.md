@@ -103,7 +103,7 @@ $ dups backup --bg
 ```
 
 #### List backups
-To list all backups you add `-l`, `--list` to `backup`.  
+To list all backups you use `-l`, `--list`.  
 ```dups
 $ dups backup -l
 Name             Date                    Valid
@@ -183,6 +183,18 @@ The value is a combination of **amount** and **identifier** and supports:
 ```sh
 # Removes all backups older than 7 Weeks
 $ dups remove --older-than 7w
+```
+
+## Log files
+Both backup and restore logs are stored in `${HOME}/.cache/dups/`.  
+To print the most recent log you use `--log`.
+```sh
+$ dups backup --log
+$ dups restore --log
+
+# Tip: To search within the log you can simply pipe the output to less or vi(m)
+$ dups backup --log | less
+$ dups restore --log | vim -
 ```
 
 ## Daemon
