@@ -106,10 +106,10 @@ $ dups backup --bg
 To list all backups you use `-l`, `--list`.  
 ```dups
 $ dups backup -l
-Name             Date                    Valid
-20180801180005   01, Aug 2018 18:00:05   yes
-20180802180005   02, Aug 2018 18:00:05   yes
-20180803180006   03, Aug 2018 18:00:06   yes
+Name             Date                    Valid   Size
+20180801180005   01, Aug 2018 18:00:05   yes     3.34 GB
+20180802180005   02, Aug 2018 18:00:05   yes     3.32 GB
+20180803180006   03, Aug 2018 18:00:06   yes     3.28 GB
 ...
 ```
 
@@ -162,14 +162,12 @@ To remove individual backups you use `remove` or the alias `rm`.
 $ dups remove 20180801180005
 ```
 
-To remove all backups but keep *n* of the most recent you add
-`--all-but-keep`.
+To remove all backups but keep *n* of the most recent you use `--all-but-keep`.
 ```sh
 $ dups remove --all-but-keep 7
 ```
 
-To remove all backups older than some given time you add
-`--older-than`.  
+To remove all backups older than some given time you use `--older-than`.  
 The value is a combination of **amount** and **identifier** and supports:
 
 | Identifier | Unit |
@@ -183,6 +181,12 @@ The value is a combination of **amount** and **identifier** and supports:
 ```sh
 # Removes all backups older than 7 Weeks
 $ dups remove --older-than 7w
+```
+
+To remove all invalid backups you use `--invalid`.
+```sh
+# Removes all backups older than 7 Weeks
+$ dups remove --invalid
 ```
 
 ## Log files
