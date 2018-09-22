@@ -1,5 +1,6 @@
 # Table of content
 * [Configuration](#configuration)
+* [Preamble CLI](#preamble-cli)
 * [Managing items](#managing-items)
   * [Includes](#includes)
   * [Excludes](#excludes)

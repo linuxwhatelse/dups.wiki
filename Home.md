@@ -21,50 +21,60 @@ To change ssh related options like user, port, key-file etc. the
 
 Additional config options [can be found here](../dups/data/config.yaml).
 
+## Preamble CLI
+The following does **not** cover all capabilities of `dups` command-line
+interface.  
+Therefore you may invoke `--help`, `-h` at any point.
+```sh
+$ dups -h
+$ dups restore -h
+$ dups list -h
+...
+```
 
 ## Managing items
 
 ### Includes
 #### List includes
-To list all includes you use `--li`, `--list-includes`.  
+To list all includes you use `list-includes`, `li`.  
 
 #### Add includes
-To include files, folders and patterns you use `-i`, `--include`.
+To include files, folders and patterns you use `include`, `i`.
 ```sh
-$ dups -i /absolute/path/to/file.txt
-$ dups -i /absolute/path/to/folder
+$ dups include /absolute/path/to/file.txt
+$ dups include /absolute/path/to/folder
 ```
 
 To include items based on patterns you have to use single quotes to prevent the
 shell from expanding it.
 ```sh
 # Includes all .png files contained in "/absolute/path/to/folder"
-$ dups -i '/absolute/path/to/folder/*.png'
+$ dups include '/absolute/path/to/folder/*.png'
 
 # Includes all .png files contained in "Pictures" (subdirectories excluded)
 # for all users
-$ dups -i '/home/**/Pictures/*.png'
+$ dups include '/home/**/Pictures/*.png'
 ```
 
 > **include** patterns will ultimately rely on shell expansion.
 
 #### Remove includes
-To remove included items you use `--ri`, `--remove-includes`.
+To remove included items you use `remove-includes`, `ri`.
 ```sh
-dups --ri /absolute/path/to/file.txt
-dups --ri '/absolute/path/to/folder/*.png'
+dups remove-includes /absolute/path/to/file.txt
+dups remove-includes '/absolute/path/to/folder/*.png'
 ```
 
 
 ### Excludes
 #### List excludes
-To list all excludes you use `--le`, `--list-excludes`.  
+To list all excludes you use `list-excludes`, `le`.  
 
 #### Add excludes
-To exclude files, folders and patterns you use `-e`, `--exclude`.
+To exclude files, folders and patterns you use `exclude`, `e`.
 ```sh
-$ dups -e /absolute/path/to/file.txt
-$ dups -e /absolute/path/to/folder
+$ dups exclude /absolute/path/to/file.txt
+$ dups exclude /absolute/path/to/folder
 ```
 
 To exclude items based on patterns you have to use single quotes to prevent the
@@ -74,23 +84,23 @@ and are applied while generating the file list.
 If a to-be-included item matches one of the patterns, it will be excluded.
 ```sh
 # Excludes ALL .mkv files
-$ dups -i '*.mkv'
+$ dups exclude '*.mkv'
 
 # Exclude all .mkv files contained in "Videos" (subdirectories excluded) for
 # all users.
-$ dups -i '/home/**/Videos/*.mkv'
+$ dups exclude '/home/**/Videos/*.mkv'
 ```
 
 #### Remove excludes
-To remove excluded items you use `--re`, `--remove-excludes`.
+To remove excluded items you use `remove-excludes`, `re`.
 ```sh
-dups --re /absolute/path/to/file.txt
-dups --re '*.mkv'
+dups remove-excludes /absolute/path/to/file.txt
+dups remove-excludes '*.mkv'
 ```
 
 ## Managing backups
 #### Create backups
-To start a new backup you use `backup` or the alias `b`.  
+To start a new backup you use `backup`, `b`.  
 
 To have backups run in the background you first need a [daemon](#daemon).  
 Once a daemon is running, you can start a new background backup by adding
@@ -103,9 +113,9 @@ $ dups backup --bg
 ```
 
 #### List backups
-To list all backups you use `-l`, `--list`.  
+To list all backups you use `list`, `l`.  
 ```dups
-$ dups backup -l
+$ dups list
 Name             Date                    Valid   Size
 20180801180005   01, Aug 2018 18:00:05   yes     3.34 GB
 20180802180005   02, Aug 2018 18:00:05   yes     3.32 GB
@@ -114,14 +124,14 @@ Name             Date                    Valid   Size
 ```
 
 #### Restore backups
-To restore a backup you use `restore` or the alias `r`.  
+To restore a backup you use `restore`, `r`.  
 This would restore the entire backup to its original location overwriting all
 existing files.  
 ```sh
 $ dups restore
 ```
 
-To restore a specific backup you use `-b`, `--backup` and add the
+To restore a specific backup you use `--backup`, `-b` and add the
 [backups name](#list-backups).  
 The keyword `latest` will automatically resolve to the latest backup.
 ```sh
@@ -143,10 +153,10 @@ To restore only certain files to a specific target you first add the `target`
 followed by a list of `items` to restore.
 ```sh
 # Restores the given files to their original location.
-$ dups restore -b 20180801180005 / /path/to/file.txt /path/to/file2.txt
+$ dups restore -b 20180801180005 / /path/to/file.txt ./file2.txt
 
 # Restores the given files including the directory hierarchy to /tmp instead.
-$ dups restore -b 20180801180005 /tmp /path/to/file.txt /path/to/file2.txt
+$ dups restore -b 20180801180005 /tmp /path/to/file.txt ./file2.txt
 ```
 To have backups restore in the background you first need a [daemon](#daemon).  
 Once a daemon is running, you can start a new background restore by adding
@@ -157,7 +167,7 @@ $ dups restore -b 20180801180005 --bg
 ```
 
 #### Remove backups
-To remove individual backups you use `remove` or the alias `rm`.  
+To remove individual backups you use `remove`, `rm`.  
 ```sh
 $ dups remove 20180801180005
 ```
@@ -191,40 +201,45 @@ $ dups remove --invalid
 
 ## Log files
 Both backup and restore logs are stored in `${HOME}/.cache/dups/`.  
-To print the most recent log you use `--log`.
+To print the most recent log you use `logs` together with either
+`--backup`, `-b` or `--restore`, `-r`.
 ```sh
-$ dups backup --log
-$ dups restore --log
+$ dups logs --backup
+$ dups logs --restore
 
-# Tip: To search within the log you can simply pipe the output to less or vi(m)
-$ dups backup --log | less
-$ dups restore --log | vim -
+# Tip: To f.e. search within the log you can simply pipe the output to less or vi(m).
+$ dups logs --backup | less
+$ dups logs --restore | vim -
 ```
 
 ## Daemon
 dups can be run as a daemon to handle backup and restore tasks in the
 background.  
   
-To start a daemon you use either `--daemon` or `--system-daemon`.  
+To start a daemon you use either `daemon`, `d` together with either
+`--session` or `--system`.  
 
 ### User daemon
-The user daemon (`--daemon`) is intended for user-sessions and should suffice
-for most cases.  
+The user daemon is intended for user-sessions and should suffice for most
+cases.  
 To backup/restore items owned by other users (e.g. root) have a look at the
 [system daemon](#system-daemon).
-
-### System daemon
-The system daemon (`--system-daemon`) is intended for users who need to
-include files owned by other users (e.g. root).  
-
-To still read the correct config files (for both dups and ssh) you add `--user`
-and your username.
 ```sh
-# This has to be run as root
-$ dups --system-daemon --user <your-username>
+$ dups daemon --session
 ```
 
-> To still get desktop notifications, you have to additionally start a
+### System daemon
+The system daemon is intended for users who need to include files owned by
+other users (e.g. root).  
+
+To still read the correct config files (for dups, ssh etc.) you add your 
+username with `--user`.
+```sh
+# Has to be run with elevated permissions.
+$ dups --user <username> daemon --system
+```
+
+> To still get desktop notifications, you have to **additionally** start a
 [user daemon](#user-daemon).
 
 ## Systemd
@@ -240,8 +255,8 @@ $ systemctl --user start dups
 
 ### System service
 ```sh
-$ systemctl enable dups@<your-username>
-$ systemctl start dups@<your-username>
+$ systemctl enable dups@<username>
+$ systemctl start dups@<username>
 ```
 
 
@@ -256,7 +271,7 @@ is your best bet.
 
 Here is an example on how I schedule my backups.
 ```sh
-0 18 * * * nm-online -q -t 180 && dups --yes rm --but-keep 13 && dups backup --system-background
+0 18 * * * nm-online -q -t 180 && dups rm --all-but-keep 13 --yes && dups backup --system-background
 ```
 This will:
 1. Use [NetworkManager](https://wiki.gnome.org/Projects/NetworkManager) to wait
