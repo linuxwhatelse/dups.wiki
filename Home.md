@@ -35,53 +35,67 @@ $ dups list -h
 ## Managing items
 
 ### Includes
-#### List includes
-To list all includes you use `list-includes`, `li`.  
+To manage files, folders and/or patterns which are to be included,
+you use `include`, `i`.
 
-#### Add includes
-To include files, folders and patterns you use `include`, `i`.
+#### List includes
+To list all includes you add `--list`, `-l`.  
 ```sh
-$ dups include /absolute/path/to/file.txt
-$ dups include /absolute/path/to/folder
+$ dups include -l
 ```
 
-To include items based on patterns you have to use single quotes to prevent the
-shell from expanding it.
+#### Add includes
+To add items you use `include`, `i`.
 ```sh
-# Includes all .png files contained in "/absolute/path/to/folder"
+$ dups include /absolute/path/to/file.txt
+$ dups include ./relative/path/to/folder
+```
+
+To include items based on patterns you have to properly quote or escape
+each given item.
+```sh
+# Will include all .png files contained in "/absolute/path/to/folder"
 $ dups include '/absolute/path/to/folder/*.png'
 
-# Includes all .png files contained in "Pictures" (subdirectories excluded)
-# for all users
+# Will includes all .png files contained in "Pictures" (subdirectories
+# excluded) for all users
 $ dups include '/home/**/Pictures/*.png'
+
+# Will include all .png files contained within the folder
+# "folder * with $ special \ chars"
+$ dups include '/folder\ \*\ with\ \$\ special\ \\\ chars/*png'
 ```
 
 > **include** patterns will ultimately rely on shell expansion.
 
 #### Remove includes
-To remove included items you use `remove-includes`, `ri`.
+To remove included items you add `--remove`, `r`.
 ```sh
-dups remove-includes /absolute/path/to/file.txt
-dups remove-includes '/absolute/path/to/folder/*.png'
+$ dups include -r /absolute/path/to/file.txt
+$ dups include -r '/absolute/path/to/folder/*.png'
 ```
 
 
 ### Excludes
-#### List excludes
-To list all excludes you use `list-excludes`, `le`.  
+To manage files, folders and/or patterns which are to be excluded,
+you use `exclude`, `e`.
 
-#### Add excludes
-To exclude files, folders and patterns you use `exclude`, `e`.
+
+#### List excludes
+To list all excludes you add `--list`, `-l`.  
 ```sh
-$ dups exclude /absolute/path/to/file.txt
-$ dups exclude /absolute/path/to/folder
+$ dups exclude -l
 ```
 
-To exclude items based on patterns you have to use single quotes to prevent the
-shell from expanding it.  
-Unlike [includes](#includes), excludes will **not** rely on shell expansion
-and are applied while generating the file list.  
-If a to-be-included item matches one of the patterns, it will be excluded.
+#### Add excludes
+To add items you use `exclude`, `e`.
+```sh
+$ dups exclude /absolute/path/to/file.txt
+$ dups exclude ./relative/path/to/folder
+```
+
+To include items based on patterns you have to properly quote or escape
+each given item.
 ```sh
 # Excludes ALL .mkv files
 $ dups exclude '*.mkv'
@@ -91,11 +105,15 @@ $ dups exclude '*.mkv'
 $ dups exclude '/home/**/Videos/*.mkv'
 ```
 
+> Unlike with [includes](#includes), excludes will **not** rely on shell expansion.  
+> Instead, rsync applies its **INCLUDE/EXCLUDE PATTERN RULES**.
+
+
 #### Remove excludes
-To remove excluded items you use `remove-excludes`, `re`.
+To remove excluded items you add `--remove`, `-r`.
 ```sh
-dups remove-excludes /absolute/path/to/file.txt
-dups remove-excludes '*.mkv'
+$ dups exclude -r /absolute/path/to/file.txt
+$ dups exclude -r '*.mkv'
 ```
 
 ## Managing backups
@@ -201,15 +219,15 @@ $ dups remove --invalid
 
 ## Log files
 Both backup and restore logs are stored in `${HOME}/.cache/dups/`.  
-To print the most recent log you use `logs` together with either
+To print the most recent log you use `log` together with either
 `--backup`, `-b` or `--restore`, `-r`.
 ```sh
-$ dups logs --backup
-$ dups logs --restore
+$ dups log --backup
+$ dups log --restore
 
 # Tip: To f.e. search within the log you can simply pipe the output to less or vi(m).
-$ dups logs --backup | less
-$ dups logs --restore | vim -
+$ dups log --backup | less
+$ dups log --restore | vim -
 ```
 
 ## Daemon
@@ -271,7 +289,7 @@ is your best bet.
 
 Here is an example on how I schedule my backups.
 ```sh
-0 18 * * * nm-online -q -t 180 && dups rm --all-but-keep 13 --yes && dups backup --system-background
+0 18 * * * nm-online -q -t 180 && dups rm --all-but-keep 13 --yes && dups backup --sbg
 ```
 This will:
 1. Use [NetworkManager](https://wiki.gnome.org/Projects/NetworkManager) to wait
