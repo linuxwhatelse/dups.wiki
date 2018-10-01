@@ -149,14 +149,14 @@ existing files.
 $ dups restore
 ```
 
+##### Specific backup
 To restore a specific backup you use `--backup`, `-b` and add the
 [backups name](#list-backups).  
-The keyword `latest` will automatically resolve to the latest backup.
 ```sh
-$ dups restore -b latest
 $ dups restore -b 20180801180005
 ```
 
+##### NTH
 To restore the _nth_ most recent backup you use `-n`, `--nth`.
 ```sh
 # Restores from the most recent backup.
@@ -166,16 +166,18 @@ $ dups restore -n 0
 $ dups restore -n 5
 ```
 
-
+##### Specific files
 To restore only certain files to a specific target you first add the `target`
 followed by a list of `items` to restore.
 ```sh
 # Restores the given files to their original location.
-$ dups restore -b 20180801180005 / /path/to/file.txt ./file2.txt
+$ dups restore / /path/to/file.txt ./file2.txt
 
-# Restores the given files including the directory hierarchy to /tmp instead.
+# Restores the given files including the original hierarchy to /tmp instead.
 $ dups restore -b 20180801180005 /tmp /path/to/file.txt ./file2.txt
 ```
+
+##### Background restore
 To have backups restore in the background you first need a [daemon](#daemon).  
 Once a daemon is running, you can start a new background restore by adding
 `--bg` for [user daemons](#user-daemon) or `--sbg` for
