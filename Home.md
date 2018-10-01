@@ -190,11 +190,13 @@ To remove individual backups you use `remove`, `rm`.
 $ dups remove 20180801180005
 ```
 
+##### All but keep
 To remove all backups but keep *n* of the most recent you use `--all-but-keep`.
 ```sh
 $ dups remove --all-but-keep 7
 ```
 
+##### Older than
 To remove all backups older than some given time you use `--older-than`.  
 The value is a combination of **amount** and **identifier** and supports:
 
@@ -211,6 +213,24 @@ The value is a combination of **amount** and **identifier** and supports:
 $ dups remove --older-than 7w
 ```
 
+##### Grandfather-father-son
+To remove backups based on the [grandfather-father-son](https://en.wikipedia.org/wiki/Backup_rotation_scheme#Grandfather-father-son)
+rotation scheme, you use `--gffs`.  
+The value consists of multiple **amount** and **identifier** and supports:
+
+| Identifier | Unit |
+| --- | --- |
+| d | Days |
+| w | Weeks |
+| m | Months |
+| y | Years |
+```sh
+# Keep 7 days per week, 4 weeks per month, 12 month per year for 10 years
+# => 33 backups after 10 years
+$ dups remove --gffs 7d4w12m10y
+```
+
+##### Invalid
 To remove all invalid backups you use `--invalid`.
 ```sh
 # Removes all backups older than 7 Weeks
