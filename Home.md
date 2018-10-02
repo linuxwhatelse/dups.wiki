@@ -235,7 +235,7 @@ $ dups remove --gffs 7d4w12m10y
 ##### Invalid
 To remove all invalid backups you use `--invalid`.
 ```sh
-# Removes all backups older than 7 Weeks
+# Removes all invalid backups
 $ dups remove --invalid
 ```
 
