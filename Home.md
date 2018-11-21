@@ -218,18 +218,12 @@ $ dups remove --older-than 7w
 ##### Grandfather-father-son
 To remove backups based on the [grandfather-father-son](https://en.wikipedia.org/wiki/Backup_rotation_scheme#Grandfather-father-son)
 rotation scheme, you use `--gffs`.  
-The value consists of multiple **amount** and **identifier** and supports:
-
-| Identifier | Unit |
-| --- | --- |
-| d | Days |
-| w | Weeks |
-| m | Months |
-| y | Years |
+  
+The weekday to consider as **full** backup and how much is being retained is
+set in your config file.  
+See [configuration](#configuration) for more details on how to configure dups.
 ```sh
-# Keep 7 days per week, 4 weeks per month, 12 month per year for 10 years
-# => 33 backups after 10 years
-$ dups remove --gffs 7d4w12m10y
+$ dups remove --gffs
 ```
 
 ##### Invalid
