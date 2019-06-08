@@ -19,7 +19,7 @@ To change ssh related options like user, port, key-file etc. the
 > set up.  
 > Passphrases are not supported.
 
-Additional config options [can be found here](../dups/data/config.yaml).
+Additional config options [can be found here](../blob/master/dups/data/config.yaml).
 
 ## Preamble CLI
 The following does **not** cover all capabilities of `dups` command-line
