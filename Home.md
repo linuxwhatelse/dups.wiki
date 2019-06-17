@@ -122,12 +122,12 @@ To start a new backup you use `backup`, `b`.
 
 To have backups run in the background you first need a [daemon](#daemon).  
 Once a daemon is running, you can start a new background backup by adding
-`--bg` for [user daemons](#user-daemon) or `--sbg` for
+`--session` for [user daemons](#user-daemon) or `--system` for
 [system daemons](#system-daemon).
 
 ```sh
 $ dups backup
-$ dups backup --bg
+$ dups backup --session
 ```
 
 #### List backups
@@ -180,10 +180,10 @@ $ dups restore -b 20180801180005 /tmp /path/to/file.txt ./file2.txt
 ##### Background restore
 To have backups restore in the background you first need a [daemon](#daemon).  
 Once a daemon is running, you can start a new background restore by adding
-`--bg` for [user daemons](#user-daemon) or `--sbg` for
+`--session` for [user daemons](#user-daemon) or `--system` for
 [system daemons](#system-daemon).
 ```sh
-$ dups restore -b 20180801180005 --bg
+$ dups restore -b 20180801180005 --session
 ```
 
 #### Remove backups
@@ -305,7 +305,7 @@ is your best bet.
 
 Here is an example on how I schedule my backups.
 ```sh
-0 18 * * * nm-online -q -t 180 && dups rm --all-but-keep 13 --yes && dups backup --sbg
+0 18 * * * nm-online -q -t 180 && dups rm --all-but-keep 13 --yes && dups backup --system
 ```
 This will:
 1. Use [NetworkManager](https://wiki.gnome.org/Projects/NetworkManager) to wait
