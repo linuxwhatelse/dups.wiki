@@ -305,7 +305,7 @@ is your best bet.
 
 Here is an example on how I schedule my backups.
 ```sh
-0 18 * * * nm-online -q -t 180 && dups rm --all-but-keep 13 --yes && dups backup --system
+0 18 * * * nm-online -q -t 180 && dups rm --yes --gffs && dups backup --system
 ```
 This will:
 1. Use [NetworkManager](https://wiki.gnome.org/Projects/NetworkManager) to wait
